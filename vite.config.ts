@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite'
+
+// Constantes do site (trocar aqui quando o endereço definitivo existir)
+const SITE_URL = 'https://ldpages.cassianjo.com.br'
+const PORTFOLIO_URL = 'https://projetos.cassianjo.com.br'
+const DEMO_BURGER_URL = 'https://burger.cassianjo.com.br'
+const WA_MESSAGE = 'Oi, Cassiano! Vi sua página e quero um orçamento de site para o meu negócio.'
+const WA_URL = 'https://wa.me/5581981399848?text=' + encodeURIComponent(WA_MESSAGE)
+
+const map: Record<string, string> = { SITE_URL, PORTFOLIO_URL, DEMO_BURGER_URL, WA_URL }
+
+export default defineConfig({
+  build: { target: 'es2022', cssMinify: true },
+  plugins: [
+    {
+      name: 'site-constants',
+      transformIndexHtml: (html) => html.replace(/%([A-Z_]+)%/g, (m, k) => map[k] ?? m),
+    },
+  ],
+})
