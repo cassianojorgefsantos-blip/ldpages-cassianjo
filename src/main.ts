@@ -1,30 +1,35 @@
 import './style.css'
+import { iniciarSimulador } from './orcamento'
 
-// Quando a imagem demo-burger.jpg for colocada em public/img/, trocar para true.
-const BURGER_IMG_READY = true
+iniciarSimulador()
 
 const root = document.documentElement
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* imagem da demo (placeholder elegante enquanto nao existe) */
-if (BURGER_IMG_READY) {
-  document.querySelectorAll<HTMLElement>('[data-burger-slot]').forEach((slot) => {
-    if (!slot.dataset.src) return
-    const img = new Image()
-    img.alt = 'Demo de hamburgueria com cardápio online'
-    img.decoding = 'async'
-    img.onload = () => slot.appendChild(img)
-    img.src = slot.dataset.src
-  })
-}
+/* imagens dos modelos (se o arquivo ainda nao existe, fica o placeholder) */
+document.querySelectorAll<HTMLElement>('[data-burger-slot],[data-slot]').forEach((slot) => {
+  if (!slot.dataset.src) return
+  const img = new Image()
+  img.alt = slot.dataset.alt ?? 'Modelo de site'
+  img.decoding = 'async'
+  img.onload = () => slot.appendChild(img)
+  img.src = slot.dataset.src
+})
 
 /* topo e botao fixo */
 const top = document.getElementById('top')!
 const fab = document.querySelector('.fab')
+const orc = document.getElementById('orcamento')
+const mini = document.getElementById('sim-mini')
 const onScroll = () => {
   const y = scrollY
   top.classList.toggle('is-stuck', y > 24)
-  fab?.classList.toggle('is-on', y > innerHeight * 0.7)
+  const r = orc?.getBoundingClientRect()
+  const noSim = !!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4
+  fab?.classList.toggle('is-on', y > innerHeight * 0.7 && !noSim)
+  const sr = document.getElementById('sim-sum')?.getBoundingClientRect()
+  const fr = document.getElementById('sim-form')?.getBoundingClientRect()
+  mini?.classList.toggle('is-on', !!sr && !!fr && fr.top < innerHeight * 0.5 && fr.bottom > innerHeight * 0.3 && sr.top > innerHeight * 0.7)
 }
 addEventListener('scroll', onScroll, { passive: true })
 onScroll()

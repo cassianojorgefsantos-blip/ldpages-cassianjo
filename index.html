@@ -32,7 +32,7 @@
   "email": "cassianojorge.fsantos@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Recife", "addressRegion": "PE", "addressCountry": "BR" },
   "areaServed": { "@type": "City", "name": "Recife" },
-  "sameAs": ["https://www.linkedin.com/in/cassiano-jorge/", "https://github.com/cassianojorgefsantos-blip"]
+  "sameAs": ["%IG_URL%", "https://www.linkedin.com/in/cassiano-jorge/", "https://github.com/cassianojorgefsantos-blip"]
 }
 </script>
 <script type="module" src="/src/main.ts"></script>
@@ -48,11 +48,12 @@
   </a>
   <nav class="nav" aria-label="Principal">
     <a href="#servicos">Serviços</a>
-    <a href="#projetos">Projetos</a>
+    <a href="#projetos">Modelos</a>
+    <a href="#orcamento">Orçamento</a>
     <a href="#como">Como funciona</a>
     <a href="#perguntas">Dúvidas</a>
   </nav>
-  <a class="btn btn--sm" href="%WA_URL%" target="_blank" rel="noopener" data-cta>Quero meu site</a>
+  <a class="btn btn--sm" href="#orcamento">Monte seu orçamento</a>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -73,7 +74,7 @@
       <p class="lead" data-hero>Faço o site da sua lanchonete, clínica, oficina ou barbearia: cardápio online, horário marcado pelo site e uma página que carrega rápido no celular do seu cliente.</p>
       <div class="hero__actions" data-hero>
         <a class="btn btn--xl" href="%WA_URL%" target="_blank" rel="noopener" data-cta data-magnet><span>Quero meu site</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="link" href="#projetos">Ver exemplos feitos</a>
+        <a class="link" href="#orcamento">Monte seu orçamento</a>
       </div>
       <ul class="hero__facts" data-hero>
         <li><b>R$ 900</b><span>landing page, a partir de</span></li>
@@ -209,67 +210,108 @@
   </div>
 </section>
 
-<!-- 4. PROJETOS -->
+<!-- 4. VEJA FUNCIONANDO -->
 <section class="sec sec--paper" id="projetos" aria-labelledby="h-proj">
   <header class="sec__head sec__head--row">
     <div>
       <p class="kicker" data-reveal>Veja funcionando</p>
-      <h2 id="h-proj" class="h2">Dois sites de exemplo que você pode abrir agora.</h2>
+      <h2 id="h-proj" class="h2">Um modelo pronto para o seu tipo de negócio. Abra e use.</h2>
     </div>
-    <p class="note" data-reveal>Marcas fictícias, feitas para mostrar como o seu ficaria.</p>
+    <p class="note" data-reveal>Marcas fictícias, no ar de verdade. O seu leva o seu nome, suas cores e suas fotos.</p>
   </header>
   <div class="projects">
     <article class="proj" data-reveal>
-      <a class="proj__shot" href="https://barbearia.cassianjo.com.br" target="_blank" rel="noopener" data-tilt aria-label="Abrir o site da Barbearia Maré Alta (abre em nova aba)">
-        <div class="proj__bar"><i></i><i></i><i></i></div>
+      <a class="proj__shot" href="%BARBEARIA_URL%" target="_blank" rel="noopener" data-tilt aria-label="Abrir o site da Barbearia Maré Alta (abre em nova aba)">
+        <div class="proj__bar"><i></i><i></i><i></i><span>barbearia.cassianjo.com.br</span></div>
         <div class="proj__view"><img src="/img/mare-agendamento.webp" width="1280" height="800" alt="Agendamento online da Barbearia Maré Alta" loading="lazy" /></div>
         <span class="proj__open">Abrir site ↗</span>
       </a>
       <div class="proj__body">
+        <p class="proj__for">Para barbearia, salão, estúdio</p>
         <h3>Barbearia Maré Alta</h3>
-        <p>Site com agendamento online, área do cliente e painel do dono. O cliente marca, cancela e paga; o barbeiro vê a agenda do dia.</p>
-        <ul class="tags"><li>Agendamento</li><li>Painel do dono</li><li>React + TypeScript</li></ul>
-        <a class="link" href="https://barbearia.cassianjo.com.br" target="_blank" rel="noopener">Abrir o site no ar ↗</a>
+        <p>O cliente escolhe o serviço, o dia e a hora e marca sozinho. Você vê a agenda do dia no painel.</p>
+        <ul class="tags"><li>Agendamento</li><li>Área do cliente</li><li>Painel do dono</li></ul>
+        <a class="link" href="%BARBEARIA_URL%" target="_blank" rel="noopener">Abrir o modelo ↗</a>
       </div>
     </article>
     <article class="proj" data-reveal>
-      <a class="proj__shot proj__shot--burger" href="%DEMO_BURGER_URL%" target="_blank" rel="noopener" data-tilt aria-label="Abrir a demo de hamburgueria (abre em nova aba)">
-        <div class="proj__bar"><i></i><i></i><i></i></div>
-        <div class="proj__view">
-          <div class="burger-ph burger-ph--lg" data-burger-slot data-src="/img/demo-burger.jpg">
-            <span class="burger-ph__tag">Demo no ar</span>
-            <strong>Hamburgueria<br/>demo</strong>
-            <div class="burger-ph__rows"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <span class="proj__open">Abrir demo ↗</span>
+      <a class="proj__shot proj__shot--burger" href="%DEMO_BURGER_URL%" target="_blank" rel="noopener" data-tilt aria-label="Abrir o site da Brasa Arretada (abre em nova aba)">
+        <div class="proj__bar"><i></i><i></i><i></i><span>burger.cassianjo.com.br</span></div>
+        <div class="proj__view"><img src="/img/burger-home.webp" width="1280" height="800" alt="Site da hamburgueria Brasa Arretada, tela inicial" loading="lazy" /></div>
+        <span class="proj__open">Abrir site ↗</span>
       </a>
       <div class="proj__body">
-        <h3>Demo de hamburgueria</h3>
-        <p>Cardápio online com visual forte. O cliente escolhe os itens e o pedido vai escrito para o WhatsApp da loja.</p>
-        <ul class="tags"><li>Cardápio online</li><li>Pedido no WhatsApp</li><li>Efeito 3D no topo</li></ul>
-        <a class="link" href="%DEMO_BURGER_URL%" target="_blank" rel="noopener">Ver a demo ↗</a>
+        <p class="proj__for">Para lanchonete, pizzaria, restaurante</p>
+        <h3>Brasa Arretada</h3>
+        <p>Cardápio com foto e preço. O cliente monta o pedido e ele chega escrito no seu WhatsApp.</p>
+        <ul class="tags"><li>Cardápio online</li><li>Pedido no WhatsApp</li></ul>
+        <a class="link" href="%DEMO_BURGER_URL%" target="_blank" rel="noopener">Abrir o modelo ↗</a>
+      </div>
+    </article>
+    <article class="proj" data-reveal>
+      <a class="proj__shot proj__shot--clinic" href="%CLINICA_URL%" target="_blank" rel="noopener" data-tilt aria-label="Abrir o site da Orla Estética (abre em nova aba)">
+        <div class="proj__bar"><i></i><i></i><i></i><span>clinica.cassianjo.com.br</span></div>
+        <div class="proj__view">
+          <div class="clinic-ph" data-slot data-src="/img/clinica-home.webp" data-alt="Site da clínica Orla Estética, tela inicial">
+            <span class="clinic-ph__tag">Orla Estética</span>
+            <strong>Procedimentos<br/>e horário marcado</strong>
+            <div class="clinic-ph__rows"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <span class="proj__open">Abrir site ↗</span>
+      </a>
+      <div class="proj__body">
+        <p class="proj__for">Para clínica, estética, consultório</p>
+        <h3>Orla Estética</h3>
+        <p>Lista de procedimentos com preço e horário marcado pelo próprio cliente, a qualquer hora.</p>
+        <ul class="tags"><li>Procedimentos</li><li>Agendamento</li></ul>
+        <a class="link" href="%CLINICA_URL%" target="_blank" rel="noopener">Abrir o modelo ↗</a>
       </div>
     </article>
   </div>
 </section>
 
-<!-- 5. COMO FUNCIONA -->
-<section class="sec sec--ink" id="como" aria-labelledby="h-como">
-  <header class="sec__head">
-    <p class="kicker" data-reveal>Como funciona</p>
-    <h2 id="h-como" class="h2">Quatro passos, sem complicação.</h2>
+<!-- 5. SIMULADOR -->
+<section class="sec sec--ink" id="orcamento" aria-labelledby="h-orc">
+  <header class="sec__head sec__head--row">
+    <div>
+      <p class="kicker" data-reveal>Monte seu orçamento</p>
+      <h2 id="h-orc" class="h2">Escolha, veja o valor na hora e mande pelo WhatsApp.</h2>
+    </div>
+    <p class="note" data-reveal>Sem cadastro e sem compromisso. Valores de lançamento. O orçamento final eu confirmo com você na conversa.</p>
   </header>
-  <ol class="steps">
-    <li class="step"><span class="step__n">1</span><h3>Conversa</h3><p>Você me conta no WhatsApp o que vende e como quer ser encontrado. Sem formulário chato.</p></li>
-    <li class="step"><span class="step__n">2</span><h3>Demo pronta</h3><p>Eu monto uma prévia com o seu nome e você vê como vai ficar antes de decidir.</p></li>
-    <li class="step"><span class="step__n">3</span><h3>Ajustes</h3><p>Você pede o que quiser mudar. São duas rodadas de ajustes incluídas.</p></li>
-    <li class="step"><span class="step__n">4</span><h3>No ar</h3><p>Publico, configuro o endereço e te mostro como mexer. Depois, 30 dias de garantia.</p></li>
-    <span class="steps__line" aria-hidden="true"><i></i></span>
-  </ol>
+  <div class="sim" id="sim" data-reveal>
+    <noscript><p class="note">Para montar o orçamento aqui, ative o JavaScript. Ou chame no WhatsApp: <a href="%WA_URL%">falar com o Cassiano</a>.</p></noscript>
+    <form class="sim__form" id="sim-form" autocomplete="off"></form>
+    <aside class="sim__sum" id="sim-sum" aria-live="polite" aria-label="Resumo do orçamento"></aside>
+    <a class="sim__mini" id="sim-mini" href="#sim-sum"><span>Total <b id="m-total"></b></span><span class="sim__mini-go">Ver resumo ↓</span></a>
+  </div>
 </section>
 
-<!-- 6. CONDIÇÕES + 7. FAQ -->
+<!-- 6. COMO FUNCIONA -->
+<section class="sec sec--ink" id="como" aria-labelledby="h-como">
+  <div class="como">
+    <header class="sec__head como__head">
+      <p class="kicker" data-reveal>Como funciona</p>
+      <h2 id="h-como" class="h2">Do primeiro papo ao site no ar, em passos simples.</h2>
+      <p class="como__contract" data-reveal><b>Tem contrato.</b> Tudo o que combinamos vai para um contrato simples, assinado por nós dois, antes de você pagar a entrada.</p>
+      <a class="btn" href="#orcamento">Montar meu orçamento</a>
+    </header>
+    <ol class="steps">
+      <li class="step"><span class="step__n">1</span><h3>Conversa</h3><p>Você me conta no WhatsApp o que vende e como quer ser encontrado.</p></li>
+      <li class="step"><span class="step__n">2</span><h3>Orçamento</h3><p>Você mesmo monta aqui, ou eu mando. Valor claro, sem surpresa no final.</p></li>
+      <li class="step step--key"><span class="step__n">3</span><h3>Contrato e entrada</h3><p>Contrato assinado por nós dois e 50% de entrada. Aí eu começo.</p></li>
+      <li class="step"><span class="step__n">4</span><h3>Construção com prévia</h3><p>Você acompanha uma prévia no ar enquanto eu monto o site.</p></li>
+      <li class="step"><span class="step__n">5</span><h3>2 rodadas de ajuste</h3><p>Você pede o que quiser mudar. Duas rodadas estão incluídas.</p></li>
+      <li class="step"><span class="step__n">6</span><h3>Entrega e publicação</h3><p>Pago o restante, publico no domínio no seu nome e te ensino a usar.</p></li>
+      <li class="step"><span class="step__n">7</span><h3>30 dias de garantia</h3><p>Se aparecer algum erro depois de no ar, eu corrijo sem cobrar.</p></li>
+      <li class="step"><span class="step__n">8</span><h3>Manutenção, se quiser</h3><p>Opcional. Eu cuido do site no ar e das trocas, por uma mensalidade.</p></li>
+      <span class="steps__line" aria-hidden="true"><i></i></span>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. CONDIÇÕES + FAQ -->
 <section class="sec sec--paper" id="condicoes" aria-labelledby="h-cond">
   <header class="sec__head">
     <p class="kicker" data-reveal>Condições</p>
@@ -278,26 +320,27 @@
   <div class="terms">
     <div class="term" data-reveal><b>50%</b><h3>Entrada</h3><p>Metade para começar o trabalho.</p></div>
     <div class="term" data-reveal><b>50%</b><h3>Na entrega</h3><p>A outra metade quando o site estiver pronto.</p></div>
-    <div class="term" data-reveal><b>2</b><h3>Rodadas de ajustes</h3><p>Para deixar do jeito que você quer.</p></div>
-    <div class="term" data-reveal><b>30</b><h3>Dias de garantia</h3><p>Se algo quebrar depois de no ar, eu corrijo.</p></div>
+    <div class="term" data-reveal><b>2</b><h3>Rodadas de ajustes</h3><p>Rodada extra: R$ 100.</p></div>
+    <div class="term" data-reveal><b>30</b><h3>Dias de garantia</h3><p>Erro depois de no ar eu corrijo, sem custo.</p></div>
   </div>
   <aside class="launch" data-reveal>
     <div>
       <p class="kicker kicker--dark">Preço de lançamento</p>
       <h3>Os 3 primeiros clientes pagam menos.</h3>
-      <p>Em troca, você me dá um depoimento sincero sobre como foi trabalhar comigo. Ainda tem vaga.</p>
+      <p>Em troca, você me dá um depoimento sincero e deixa eu mostrar o seu site no meu portfólio. Depois disso vale o preço cheio.</p>
     </div>
     <a class="btn btn--ink" href="%WA_URL%" target="_blank" rel="noopener" data-cta>Quero meu site</a>
   </aside>
 
   <div class="faq" id="perguntas">
-    <h2 class="h3" data-reveal>Dúvidas comuns</h2>
+    <h2 class="h3" data-reveal>Perguntas frequentes</h2>
     <div class="faq__list" data-reveal>
-      <details><summary>Preciso ter domínio (o .com.br)?</summary><p>Não precisa ter antes. Eu te explico como registrar no seu nome e configuro tudo. O domínio é seu, e o registro é pago por você direto no órgão que cuida deles.</p></details>
-      <details><summary>E se eu quiser mudar um preço ou foto depois?</summary><p>Você pode contratar a manutenção mensal, a partir de R$ 100, e eu faço as trocas. Dentro dos 30 dias de garantia, correção de erro é por minha conta.</p></details>
-      <details><summary>Em quanto tempo fica pronto?</summary><p>Depende do tamanho: uma landing page é mais rápida que um site com agendamento. Eu combino o prazo com você na conversa, antes de você pagar a entrada.</p></details>
-      <details><summary>Preciso ter CNPJ?</summary><p>Não. Você pode contratar como pessoa física. Se o seu negócio tem CNPJ, melhor ainda, mas não é obrigatório para ter site.</p></details>
-      <details><summary>Como faço para pedir o orçamento?</summary><p>É só tocar em &ldquo;Quero meu site&rdquo;. Abre uma conversa comigo no WhatsApp, com a mensagem já escrita.</p></details>
+      <details><summary>O domínio (.com.br) fica no meu nome?</summary><p>Sim. O domínio é sempre registrado no seu CPF ou CNPJ. O site é seu.</p></details>
+      <details><summary>Quem fornece os textos e as fotos?</summary><p>Você. Se preferir que eu escreva os textos de venda, é um adicional de R$ 300.</p></details>
+      <details><summary>O que é a manutenção?</summary><p>Uma mensalidade, a partir de R$ 100, para eu cuidar da hospedagem, do domínio e de manter o site no ar, com horas de ajuste todo mês. O contrato é de no mínimo 6 meses; depois, cancela com 30 dias de aviso. Sem manutenção, corrijo avulso por R$ 70 a hora.</p></details>
+      <details><summary>Em quanto tempo fica pronto?</summary><p>Landing page, 7 dias. Site institucional e cardápio online, 15 dias. Site com agendamento, de 20 a 30 dias. Se você precisar na metade do prazo, tem urgência: +30% no projeto.</p></details>
+      <details><summary>Posso parcelar?</summary><p>Pode. O pagamento é 50% de entrada e 50% na entrega, e para negócio pequeno dá para parcelar em até 3 vezes (entrada mais duas). O site só vai para o seu domínio depois do último pagamento.</p></details>
+      <details><summary>E se eu quiser mudar algo depois de pronto?</summary><p>Erro de funcionamento, dentro dos 30 dias, eu corrijo sem cobrar. Mudança de escopo ou ajuste a mais entra na manutenção ou no valor de R$ 70 a hora.</p></details>
     </div>
   </div>
 </section>
@@ -307,7 +350,7 @@
   <p class="kicker" data-reveal>Vamos conversar?</p>
   <h2 id="h-close" class="mega" data-split-close>Seu cliente já está procurando. Bora ser encontrado?</h2>
   <a class="btn btn--mega" href="%WA_URL%" target="_blank" rel="noopener" data-cta data-magnet><span>Quero meu site</span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <p class="close__sub" data-reveal>Resposta pelo WhatsApp, sem compromisso.</p>
+  <p class="close__sub" data-reveal>Resposta pelo WhatsApp, sem compromisso. Ou <a href="#orcamento">monte seu orçamento</a> primeiro. Dia a dia do meu trabalho no <a href="%IG_URL%" target="_blank" rel="noopener">Instagram @cassianjo.dev</a>.</p>
 </section>
 </main>
 
@@ -319,6 +362,7 @@
   <ul class="foot__links">
     <li><a href="%WA_URL%" target="_blank" rel="noopener">WhatsApp (81) 98139-9848</a></li>
     <li><a href="mailto:cassianojorge.fsantos@gmail.com">cassianojorge.fsantos@gmail.com</a></li>
+    <li><a href="%IG_URL%" target="_blank" rel="noopener">Instagram @cassianjo.dev</a></li>
     <li><a href="https://www.linkedin.com/in/cassiano-jorge/" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><a href="https://github.com/cassianojorgefsantos-blip" target="_blank" rel="noopener">GitHub</a></li>
     <li><a href="%PORTFOLIO_URL%" target="_blank" rel="noopener" data-portfolio>Ver meu portfólio completo ↗</a></li>
