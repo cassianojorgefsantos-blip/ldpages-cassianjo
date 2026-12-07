@@ -82,4 +82,4 @@ export const REGRAS = {
   horaExtra: 70,
 }
 
-export const WA_NUMERO = '5581981399848'
+export const WA_NUMERO = '5581995017137'
