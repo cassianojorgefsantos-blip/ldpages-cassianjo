@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://ldpages.cassianjo.com.br/sitemap.xml
