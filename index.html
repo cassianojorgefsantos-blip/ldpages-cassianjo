@@ -284,9 +284,11 @@
     <noscript><p class="note">Para montar o orçamento aqui, ative o JavaScript. Ou chame no WhatsApp: <a href="%WA_URL%">falar com o Cassiano</a>.</p></noscript>
     <form class="sim__form" id="sim-form" autocomplete="off"></form>
     <aside class="sim__sum" id="sim-sum" aria-live="polite" aria-label="Resumo do orçamento"></aside>
-    <a class="sim__mini" id="sim-mini" href="#sim-sum"><span>Total <b id="m-total"></b></span><span class="sim__mini-go">Ver resumo ↓</span></a>
   </div>
 </section>
+
+<!-- barra fixa do celular: fica fora do .sim, porque o transform da animacao de entrada prenderia o position:fixed ao bloco -->
+<a class="sim__mini" id="sim-mini" href="#sim-sum"><span>Total <b id="m-total"></b></span><span class="sim__mini-go">Ver resumo ↓</span></a>
 
 <!-- 6. COMO FUNCIONA -->
 <section class="sec sec--ink" id="como" aria-labelledby="h-como">
