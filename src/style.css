@@ -215,13 +215,13 @@ ul,ol{padding:0;list-style:none}
 .como__contract{border-left:3px solid var(--tide);padding:.2rem 0 .2rem 1rem;color:#CFCBC2;max-width:38ch}
 .como__contract b{color:var(--paper)}
 .steps{display:grid;gap:1.6rem;position:relative;padding-left:4.2rem}
-.step{position:relative;padding-bottom:.2rem}
+.step{position:relative;z-index:1;padding-bottom:.2rem}
 .step__n{position:absolute;top:0;left:-4.2rem;width:3rem;height:3rem;border-radius:50%;background:var(--ink);border:2px solid var(--ember);display:grid;place-items:center;font:800 1.2rem var(--f-head);z-index:2;transition:background .4s,color .4s}
 .step.is-on .step__n{background:var(--ember);color:var(--ink)}
 .step h3{font:700 1.45rem/1.1 var(--f-head);letter-spacing:-.02em;margin:.25rem 0 .35rem}
 .step p{color:#B9B5AC;max-width:46ch}
 .step--key h3::after{content:"Contrato";margin-left:.7rem;vertical-align:middle;font:700 .68rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;background:var(--tide);color:var(--ink);padding:.28rem .6rem;border-radius:99px}
-.steps__line{position:absolute;left:1.5rem;top:1.5rem;bottom:1.5rem;width:2px;background:var(--line-d)}
+.steps__line{position:absolute;z-index:0;left:1.5rem;top:1.5rem;bottom:1.5rem;width:2px;background:var(--line-d)}
 .steps__line i{position:absolute;inset:0;background:var(--ember);transform-origin:50% 0;transform:scaleY(var(--p,1))}
 
 /* simulador */

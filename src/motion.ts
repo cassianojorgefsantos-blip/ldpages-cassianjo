@@ -22,7 +22,11 @@ $<HTMLAnchorElement>('a[href^="#"]').forEach((a) =>
       lenis.scrollTo(0)
     } else if (el) {
       e.preventDefault()
-      lenis.scrollTo(el, { offset: -70 })
+      /* destino pela rolagem real da janela: o valor interno do Lenis pode estar atrasado */
+      const head = document.getElementById('top')?.offsetHeight ?? 70
+      const y = el.getBoundingClientRect().top + scrollY - head - 16
+      lenis.scrollTo(scrollY, { immediate: true, force: true })
+      lenis.scrollTo(y)
     }
   }),
 )
