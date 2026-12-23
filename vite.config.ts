@@ -13,7 +13,11 @@ const WA_URL = 'https://wa.me/5581995017137?text=' + encodeURIComponent(WA_MESSA
 const map: Record<string, string> = { SITE_URL, PORTFOLIO_URL, DEMO_BURGER_URL, BARBEARIA_URL, CLINICA_URL, IG_URL, WA_URL }
 
 export default defineConfig({
-  build: { target: 'es2022', cssMinify: true },
+  build: {
+    target: 'es2022',
+    cssMinify: true,
+    rolldownOptions: { input: ['index.html', 'privacidade/index.html', 'termos/index.html', '404.html'] },
+  },
   plugins: [
     {
       name: 'site-constants',

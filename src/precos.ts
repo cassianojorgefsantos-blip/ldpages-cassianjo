@@ -4,7 +4,7 @@
  * Nenhum número aqui é inventado: se mudar na nota, mude aqui.
  */
 
-export type PacoteId = 'landing' | 'institucional' | 'agendamento' | 'catalogo' | 'reforma'
+export type PacoteId = 'landing' | 'institucional' | 'agendamento' | 'catalogo' | 'reforma' | 'nenhum'
 export type ManutId = 'nenhuma' | 'basica' | 'padrao' | 'completa' | 'completa-hosp'
 
 export interface Pacote {
@@ -44,6 +44,7 @@ export const PACOTES: Pacote[] = [
   { id: 'catalogo', nome: 'Cardápio / catálogo online', resumo: 'Fotos, categorias, filtro e pedido pelo WhatsApp', preco: 1800, dias: [15, 15], manutSugerida: 'padrao' },
   { id: 'agendamento', nome: 'Site com agendamento', resumo: 'Agendamento online, área do cliente e painel do dono (como a Maré Alta)', preco: 2500, dias: [20, 30], manutSugerida: 'completa' },
   { id: 'reforma', nome: 'Reforma de site existente', resumo: 'Visual novo e versão para celular, mantendo o conteúdo', preco: 800, aPartirDe: true, dias: [10, 10], manutSugerida: 'nenhuma' },
+  { id: 'nenhum', nome: 'Não preciso de site', resumo: 'Quero só planilha ou dashboard', preco: 0, dias: [0, 0], manutSugerida: 'nenhuma' },
 ]
 
 /** Catálogo de adicionais (mesmo preço no lançamento e no cheio). "Mini-jogo" fica de fora: é sob orçamento. */
@@ -65,6 +66,27 @@ export const ADICIONAIS: Adicional[] = [
   { id: 'ingles', nome: 'Versão em inglês', resumo: 'Site em 2 idiomas', preco: 500 },
 ]
 
+export interface Dado {
+  id: string
+  nome: string
+  resumo: string
+  preco: number
+  /** cobrado por mês, fora do total do projeto */
+  mensal?: boolean
+  dias: [number, number]
+}
+
+/** Planilhas e dashboards (tabela "Dashboards e planilhas", lançamento). Looker Studio fica fora: ainda é "em breve". */
+export const DADOS: Dado[] = [
+  { id: 'planilha-simples', nome: 'Planilha simples', resumo: '1 controle: caixa, estoque, agenda ou clientes', preco: 200, dias: [3, 3] },
+  { id: 'planilha-completa', nome: 'Planilha completa', resumo: 'Vendas, estoque e financeiro ligados, com resumo do mês', preco: 500, dias: [7, 7] },
+  { id: 'dashboard-planilha', nome: 'Dashboard na planilha', resumo: 'Gráficos e filtros sobre a sua planilha', preco: 500, dias: [5, 5] },
+  { id: 'automacao', nome: 'Automação da planilha', resumo: 'Gera relatório, envia e-mail, importa dados', preco: 300, dias: [3, 7] },
+  { id: 'dashboard-web', nome: 'Dashboard web sob medida', resumo: 'Sistema com login e os números do negócio', preco: 2500, dias: [20, 20] },
+  { id: 'treinamento', nome: 'Treinamento de 1 hora', resumo: 'Por chamada de vídeo, gravada', preco: 80, dias: [0, 0] },
+  { id: 'manut-planilha', nome: 'Manutenção da planilha', resumo: 'Até 1 h de ajustes por mês, suporte no WhatsApp', preco: 80, mensal: true, dias: [0, 0] },
+]
+
 /** Manutenção mensal (tabela "Manutenção de sites"). Contrato mínimo de 6 meses. */
 export const MANUTENCAO: Manut[] = [
   { id: 'nenhuma', nome: 'Sem manutenção', resumo: 'Correção avulsa a R$ 70/hora, sem prazo garantido', preco: 0 },
@@ -82,4 +104,5 @@ export const REGRAS = {
   horaExtra: 70,
 }
 
+export const SITE_URL = 'https://ldpages.cassianjo.com.br'
 export const WA_NUMERO = '5581995017137'

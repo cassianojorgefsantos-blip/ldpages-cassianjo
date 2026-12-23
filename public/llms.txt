@@ -10,10 +10,22 @@
 - Reforma de site existente: visual novo e versão para celular. A partir de R$ 800.
 - Manutenção mensal opcional.
 
+## Planilhas e dashboards (preços de lançamento)
+- Planilha simples: 1 controle (caixa, estoque, agenda ou clientes). R$ 200, cerca de 3 dias.
+- Planilha completa: vendas, estoque e financeiro ligados, com resumo do mês. R$ 500, cerca de 7 dias.
+- Dashboard na planilha: gráficos e filtros sobre a sua planilha. R$ 500, cerca de 5 dias.
+- Automação da planilha: gera relatório, envia e-mail, importa dados. R$ 300, de 3 a 7 dias.
+- Dashboard web sob medida: sistema com login e os números do negócio. R$ 2.500, cerca de 20 dias.
+- Treinamento de 1 hora por chamada de vídeo, gravada. R$ 80.
+- Manutenção da planilha: até 1 hora de ajustes por mês, suporte no WhatsApp. R$ 80 por mês.
+
 ## Como funciona
 Conversa no WhatsApp, orçamento, contrato assinado e 50% de entrada, construção com prévia, 2 rodadas de ajuste, entrega com publicação no domínio do cliente e 30 dias de garantia.
 
 ## Links
 - [Monte seu orçamento](https://ldpages.cassianjo.com.br/#orcamento)
 - [Modelos de site](https://projetos.cassianjo.com.br)
+- [Enviar orçamento pelo WhatsApp](https://ldpages.cassianjo.com.br/#enviar)
+- [Privacidade](https://ldpages.cassianjo.com.br/privacidade/)
+- [Termos](https://ldpages.cassianjo.com.br/termos/)
 - [WhatsApp](https://wa.me/5581995017137)

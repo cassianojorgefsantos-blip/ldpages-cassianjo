@@ -149,4 +149,12 @@ function interactions() {
 if (document.fonts?.ready) document.fonts.ready.then(start)
 else start()
 addEventListener('load', () => ScrollTrigger.refresh())
+/* o simulador muda de altura (grupos que somem): recalcula os gatilhos das secoes de baixo */
+let espera = 0
+const sim = document.getElementById('sim')
+if (sim)
+  new ResizeObserver(() => {
+    clearTimeout(espera)
+    espera = window.setTimeout(() => ScrollTrigger.refresh(), 200)
+  }).observe(sim)
 root.classList.add('motion-ready')

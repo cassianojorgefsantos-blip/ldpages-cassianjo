@@ -1,0 +1,45 @@
+// Contas, links e limpeza do orçamento: node scripts/testar-calculo.mjs
+import assert from 'node:assert/strict'
+import { calcular, lerLink, limpar, linhasMensagem, linkConferir, linkWhatsApp, textoWhatsApp } from '../src/calculo.ts'
+import { ADICIONAIS, DADOS, MANUTENCAO, PACOTES } from '../src/precos.ts'
+
+const e = (pacote, extras = [], dados = [], urgente = false, manut = 'nenhuma') => ({ pacote, extras: new Set(extras), dados: new Set(dados), urgente, manut })
+const v = { nome: '', negocio: '', bairro: '', obs: '' }
+const conta = (x) => { const r = calcular(x); return [r.total, r.mensal, r.ano, r.prazo] }
+
+// exemplos de freelancer-precos.md
+assert.deepEqual(conta(e('agendamento', ['seo'], [], false, 'completa')), [2800, 300, 6400, '20 a 30 dias'])
+assert.deepEqual(conta(e('catalogo', ['dominio-email'], [], false, 'padrao')), [1950, 180, 4110, 'cerca de 15 dias'])
+assert.deepEqual(conta(e('nenhum', [], ['planilha-completa', 'dashboard-planilha', 'treinamento', 'manut-planilha'])), [1080, 80, 2040, 'cerca de 7 dias'])
+// urgência, e sem site não conta adicional nem manutenção de site
+assert.deepEqual(conta(e('landing', ['seo', 'metricas'], [], true, 'basica')), [1690, 100, 2890, 'cerca de 4 dias'])
+assert.deepEqual(conta(e('nenhum', ['seo'], ['planilha-simples'], false, 'completa')), [200, 0, 200, 'cerca de 3 dias'])
+assert.equal(calcular(e('nenhum')).vazio, true)
+assert.equal(calcular(e('nenhum', [], ['manut-planilha'])).vazio, false)
+
+// todo orçamento enviado precisa voltar igual pelo link "Conferir"
+let n = 0
+for (const p of PACOTES) for (const m of MANUTENCAO) for (const u of [false, true]) for (let k = 0; k < 40; k++) {
+  const pega = (l) => l.filter(() => Math.random() < 0.4).map((x) => x.id)
+  const a = e(p.id, pega(ADICIONAIS), pega(DADOS), u, m.id)
+  const url = new URL(linkConferir(a))
+  const b = { ...e('catalogo'), ...lerLink(url.search, '') }
+  assert.deepEqual(conta(b), conta(a)); n++
+}
+// links antigos
+assert.deepEqual([...lerLink('', '#orcamento?plano=landing&extras=seo,galeria').extras], ['seo', 'galeria'])
+assert.equal(lerLink('?plano=<script>&manut=__proto__&extras=x', '')?.pacote, undefined)
+assert.equal(lerLink('?utm_source=ig', ''), null)
+
+// texto da pessoa
+assert.equal(limpar('nome', '  Ana\n*Total:* R$ 1\u202E '), 'Ana Total: R$ 1')
+assert.equal([...limpar('obs', '😀'.repeat(900))].length, 500)
+const c = { nome: 'Zé & Cia', negocio: '<img src=x onerror=alert(1)>', bairro: 'São José', obs: 'linha 1\nlinha 2 100% ção' }
+const L = linhasMensagem(e('catalogo', [], ['planilha-simples']), c)
+const u = new URL(linkWhatsApp(L))
+assert.equal(u.origin + u.pathname, 'https://wa.me/5581995017137')
+assert.equal(u.searchParams.get('text'), textoWhatsApp(L))
+assert.ok(!linkConferir(e('catalogo')).includes('Ana') && !textoWhatsApp(L).split('Conferir: ')[1].includes('Cia'))
+const cheio = linkWhatsApp(linhasMensagem(e('institucional', ADICIONAIS.map((x) => x.id), DADOS.map((x) => x.id), true, 'completa'), { nome: 'ã'.repeat(60), negocio: 'ã'.repeat(80), bairro: 'ã'.repeat(60), obs: 'ã'.repeat(500) }))
+console.log(`ok: ${n} orçamentos ida e volta; maior link ${cheio.length} caracteres`)
+console.log(textoWhatsApp(L))

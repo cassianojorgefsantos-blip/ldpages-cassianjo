@@ -1,0 +1,4 @@
+Contact: https://wa.me/5581995017137
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: pt-BR, en
+Canonical: https://ldpages.cassianjo.com.br/.well-known/security.txt

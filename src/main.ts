@@ -1,7 +1,11 @@
 import './style.css'
+import { iniciarEnvio } from './enviar'
+import { iniciarMetrica, registrar } from './metrica'
 import { iniciarSimulador } from './orcamento'
 
 iniciarSimulador()
+iniciarEnvio({ abrir: () => registrar('abrir_whatsapp'), copiar: () => registrar('copiar_mensagem') })
+iniciarMetrica()
 
 const root = document.documentElement
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,15 +25,20 @@ const top = document.getElementById('top')!
 const fab = document.querySelector('.fab')
 const orc = document.getElementById('orcamento')
 const mini = document.getElementById('sim-mini')
+const envio = document.getElementById('enviar')
 const onScroll = () => {
   const y = scrollY
   top.classList.toggle('is-stuck', y > 24)
   const r = orc?.getBoundingClientRect()
-  const noSim = !!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4
-  fab?.classList.toggle('is-on', y > innerHeight * 0.7 && !noSim)
+  const noSim = !!r && r.top < innerHeight && r.bottom > innerHeight * 0.4
+  const e = envio?.getBoundingClientRect()
+  /* o botao fixo ocupa a faixa de baixo: some enquanto ela for da secao de envio */
+  const noEnvio = !!e && e.top < innerHeight && e.bottom > innerHeight - 100
   const sr = document.getElementById('sim-sum')?.getBoundingClientRect()
   const fr = document.getElementById('sim-form')?.getBoundingClientRect()
-  mini?.classList.toggle('is-on', !!sr && !!fr && fr.top < innerHeight * 0.5 && fr.bottom > innerHeight * 0.3 && sr.top > innerHeight * 0.7)
+  const comMini = !!sr && !!fr && fr.top < innerHeight * 0.5 && fr.bottom > innerHeight * 0.3 && sr.top > innerHeight * 0.7
+  mini?.classList.toggle('is-on', comMini)
+  fab?.classList.toggle('is-on', y > innerHeight * 0.7 && !noSim && !noEnvio && !comMini)
 }
 addEventListener('scroll', onScroll, { passive: true })
 onScroll()
