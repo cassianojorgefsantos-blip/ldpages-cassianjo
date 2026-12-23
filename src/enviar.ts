@@ -35,7 +35,8 @@ export function iniciarEnvio(eventos: { abrir: () => void; copiar: () => void })
           if (l.rotulo) {
             const b = document.createElement('b')
             b.textContent = `${l.rotulo}:`
-            nos.push(b, ' ')
+            nos.push(b)
+            if (l.texto) nos.push(' ')
           }
           nos.push(l.texto)
           return nos

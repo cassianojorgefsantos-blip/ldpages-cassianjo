@@ -57,12 +57,27 @@ export function calcular(e: Estado) {
 }
 export type Resultado = ReturnType<typeof calcular>
 
-/** Tira caracteres de controle, invisíveis e os que formatam texto no WhatsApp; corta no limite. */
+/** Corta em `max` code points sem partir um emoji (bandeira, tom de pele). */
+function cortar(t: string, max: number) {
+  const pontos = [...t]
+  if (pontos.length <= max) return t
+  if (typeof Intl.Segmenter !== 'function') return pontos.slice(0, max).join('')
+  let out = ''
+  let n = 0
+  for (const { segment } of new Intl.Segmenter().segment(t)) {
+    n += [...segment].length
+    if (n > max) break
+    out += segment
+  }
+  return out
+}
+
+/** Tira caracteres de controle, invisíveis, surrogates soltos e os que formatam texto no WhatsApp; corta no limite. */
 export function limpar(campo: keyof Contato, v: string) {
-  let t = v.normalize('NFC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
+  let t = v.replace(/\p{Surrogate}/gu, '').replace(/[\u2028\u2029]/g, '\n').normalize('NFC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
   t = campo === 'obs' ? t.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, ' ').replace(/\n{3,}/g, '\n\n') : t.replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
   t = t.replace(/[*_~`]/g, '').replace(/ {2,}/g, ' ').trim()
-  return [...t].slice(0, LIMITES[campo]).join('')
+  return cortar(t, LIMITES[campo]).trimEnd()
 }
 
 /** Link que remonta o mesmo orçamento. Só ids da tabela: nenhum dado pessoal. */
@@ -128,10 +143,11 @@ export function linhasMensagem(e: Estado, contato: Contato): Linha[] {
   add('Mensal', itens(r.dadosMensais, '/mês'))
   if (r.mensal) add('Valor do 1º ano', brl(r.ano))
   add('Prazo estimado', r.prazo)
-  if (c.obs) L.push({ texto: '' }, { rotulo: 'Observação', texto: c.obs })
+  /* cada linha digitada sai citada ("> "): não se confunde com as linhas do orçamento */
+  if (c.obs) L.push({ texto: '' }, { rotulo: 'Observação', texto: '' }, { texto: c.obs.replace(/^/gm, '> ') })
   L.push({ texto: '' }, { texto: 'Conferir: ' + linkConferir(e) })
   return L
 }
 
-export const textoWhatsApp = (l: Linha[]) => l.map((x) => (x.rotulo ? `*${x.rotulo}:* ${x.texto}` : x.texto)).join('\n')
+export const textoWhatsApp = (l: Linha[]) => l.map((x) => (x.rotulo ? `*${x.rotulo}:*${x.texto && ' ' + x.texto}` : x.texto)).join('\n')
 export const linkWhatsApp = (l: Linha[]) => `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(textoWhatsApp(l))}`

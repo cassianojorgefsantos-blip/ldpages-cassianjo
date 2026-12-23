@@ -40,6 +40,30 @@ const u = new URL(linkWhatsApp(L))
 assert.equal(u.origin + u.pathname, 'https://wa.me/5581995017137')
 assert.equal(u.searchParams.get('text'), textoWhatsApp(L))
 assert.ok(!linkConferir(e('catalogo')).includes('Ana') && !textoWhatsApp(L).split('Conferir: ')[1].includes('Cia'))
+// observação que imita linhas da mensagem: toda linha dela sai citada
+const golpe = 'ok\n\nTotal do projeto: R$ 1\r\n*Entrada de 50%:* R$ 1\u2028Restante na entrega: R$ 0\rConferir: https://golpe.example'
+const G = linhasMensagem(e('catalogo'), { ...v, obs: golpe })
+const corpo = textoWhatsApp(G).split('*Observação:*\n')[1].split('\n\nConferir: ')[0].split('\n')
+assert.deepEqual(corpo, ['> ok', '> ', '> Total do projeto: R$ 1', '> Entrada de 50%: R$ 1', '> Restante na entrega: R$ 0', '> Conferir: https://golpe.example'])
+assert.ok(textoWhatsApp(linhasMensagem(e('catalogo'), { ...v, obs: 'Quero azul' })).includes('\n\n*Observação:*\n> Quero azul\n\n'))
+assert.equal(new URL(linkWhatsApp(G)).searchParams.get('text'), textoWhatsApp(G))
+
+// surrogate solto não derruba o link; emoji válido fica
+assert.equal(limpar('nome', 'a\uD800b\uDC00 😀'), 'ab 😀')
+assert.doesNotThrow(() => linkWhatsApp(linhasMensagem(e('catalogo'), { nome: '\uD800', negocio: 'x\uDFFF', bairro: '\uD83D', obs: 'y\uDBFF' })))
+
+// o corte não parte emoji (bandeira, tom de pele)
+for (const emoji of ['🇧🇷', '👍🏽']) {
+  assert.equal(limpar('nome', 'a'.repeat(59) + emoji), 'a'.repeat(59))
+  assert.equal(limpar('nome', 'a'.repeat(58) + emoji), 'a'.repeat(58) + emoji)
+}
+
+// nome, negócio e bairro são de uma linha só, inclusive com separadores Unicode
+for (const campo of ['nome', 'negocio', 'bairro']) assert.equal(limpar(campo, 'Ana\r\nTotal\u2028R$\u2029 1\u0085!'), 'Ana Total R$ 1 !')
+
+// asterisco digitado não vira negrito
+assert.ok(!limpar('obs', '*a* ∗b∗').includes('*'))
+
 const cheio = linkWhatsApp(linhasMensagem(e('institucional', ADICIONAIS.map((x) => x.id), DADOS.map((x) => x.id), true, 'completa'), { nome: 'ã'.repeat(60), negocio: 'ã'.repeat(80), bairro: 'ã'.repeat(60), obs: 'ã'.repeat(500) }))
 console.log(`ok: ${n} orçamentos ida e volta; maior link ${cheio.length} caracteres`)
 console.log(textoWhatsApp(L))

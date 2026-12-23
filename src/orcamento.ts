@@ -12,10 +12,10 @@ export function aoMudar(f: (e: Estado) => void) {
   f(estado)
 }
 
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, html?: string) => {
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, texto?: string) => {
   const n = document.createElement(tag)
   if (cls) n.className = cls
-  if (html !== undefined) n.innerHTML = html
+  if (texto !== undefined) n.textContent = texto
   return n
 }
 
@@ -35,7 +35,7 @@ function odometro(alvo: HTMLElement) {
       let n = visual.children[visual.children.length - 1 - i] as HTMLElement | undefined
       if (!n || n.classList.contains('odo__col') !== digito) {
         const novo = el('span', digito ? 'odo__col' : 'odo__fixo')
-        if (digito) novo.innerHTML = `<span class="odo__tira">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<span>${d}</span>`).join('')}</span>`
+        if (digito) novo.innerHTML /* molde fixo */ = `<span class="odo__tira">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<span>${d}</span>`).join('')}</span>`
         if (n) n.replaceWith(novo)
         else visual.prepend(novo)
         n = novo
@@ -59,14 +59,25 @@ export function iniciarSimulador() {
   /* ---------- formulario ---------- */
   const grupo = (titulo: string, dica?: string) => {
     const f = el('fieldset', 'sim__group')
-    f.append(el('legend', 'sim__legend', `<span class="sim__n"></span>${titulo}${dica ? `<small>${dica}</small>` : ''}`))
+    const legenda = el('legend', 'sim__legend')
+    legenda.append(el('span', 'sim__n'), titulo)
+    if (dica) legenda.append(el('small', undefined, dica))
+    f.append(legenda)
     form.append(f)
     return f
   }
   const card = (type: 'radio' | 'checkbox', name: string, id: string, titulo: string, resumo: string, preco: string) => {
     const l = el('label', 'opt')
     l.dataset.id = id
-    l.innerHTML = `<input type="${type}" name="${name}" value="${id}"><span class="opt__box" aria-hidden="true"></span><span class="opt__txt"><b>${titulo}</b><small>${resumo}</small></span><span class="opt__price">${preco}</span>`
+    const input = el('input')
+    input.setAttribute('type', type)
+    input.setAttribute('name', name)
+    input.setAttribute('value', id)
+    const caixa = el('span', 'opt__box')
+    caixa.setAttribute('aria-hidden', 'true')
+    const txt = el('span', 'opt__txt')
+    txt.append(el('b', undefined, titulo), el('small', undefined, resumo))
+    l.append(input, caixa, txt, el('span', 'opt__price', preco))
     return l
   }
 
@@ -138,7 +149,11 @@ export function iniciarSimulador() {
   }
 
   const total = odometro($('s-total'))
-  const linha = (nome: string, valor: string, cls = '') => `<li${cls ? ` class="${cls}"` : ''}><span>${nome}</span><b>${valor}</b></li>`
+  const linha = (nome: string, valor: string, cls?: string) => {
+    const li = el('li', cls)
+    li.append(el('span', undefined, nome), el('b', undefined, valor))
+    return li
+  }
 
   const resumo = (r: Resultado) => {
     const semSite = estado.pacote === 'nenhum'
@@ -190,12 +205,12 @@ export function iniciarSimulador() {
 
     const lista = $('s-list')
     const antes = new Set([...lista.children].map((li) => li.firstElementChild!.textContent))
-    lista.innerHTML = [
-      semSite ? '' : linha(r.pac.nome, brl(r.pac.preco)),
+    lista.replaceChildren(
+      ...(semSite ? [] : [linha(r.pac.nome, brl(r.pac.preco))]),
       ...r.extras.map((a) => linha(a.nome, brl(a.preco))),
       ...r.dados.map((d) => linha(d.nome, brl(d.preco))),
-      r.acrescimo ? linha('Urgência (+30%)', brl(r.acrescimo), 'is-up') : '',
-    ].join('')
+      ...(r.acrescimo ? [linha('Urgência (+30%)', brl(r.acrescimo), 'is-up')] : []),
+    )
     if (!reduce && !primeiro)
       [...lista.children]
         .filter((li) => !antes.has(li.firstElementChild!.textContent))
