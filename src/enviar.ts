@@ -76,7 +76,9 @@ export function iniciarEnvio(eventos: { abrir: () => void; copiar: () => void })
     render()
   })
 
+  /* aba aberta de um dia para o outro: refaz a conta antes de enviar, para o preço valer na data certa */
   wa.addEventListener('click', () => {
+    render()
     if (!vazio) eventos.abrir()
   })
 
@@ -100,6 +102,7 @@ export function iniciarEnvio(eventos: { abrir: () => void; copiar: () => void })
   let volta = 0
   copiar.addEventListener('click', async () => {
     if (vazio) return
+    render()
     const texto = textoWhatsApp(linhas)
     let ok = true
     try {

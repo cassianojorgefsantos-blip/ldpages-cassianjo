@@ -1,7 +1,7 @@
 /**
  * Contas, mensagem e links do orçamento. Sem DOM: dá para testar no Node (scripts/testar-calculo.mjs).
  */
-import { ADICIONAIS, DADOS, MANUTENCAO, PACOTES, REGRAS, SITE_URL, WA_NUMERO, type ManutId, type PacoteId } from './precos.ts'
+import { ADICIONAIS, DADOS, MANUTENCAO, PACOTES, PROMO, REGRAS, precoDe, SITE_URL, WA_NUMERO, type ManutId, type PacoteId } from './precos.ts'
 
 export const brl = (n: number) => 'R$ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
@@ -28,10 +28,12 @@ export const extraVale = (id: string, pacote: PacoteId) => {
   return !!a && pacote !== 'nenhum' && !a.jaInclui?.includes(pacote) && (!a.soEm || a.soEm.includes(pacote))
 }
 
-export function calcular(e: Estado) {
-  const pac = PACOTES.find((p) => p.id === e.pacote)!
-  const extras = ADICIONAIS.filter((a) => e.extras.has(a.id) && extraVale(a.id, e.pacote))
-  const escolhidos = DADOS.filter((d) => e.dados.has(d.id))
+/** `preco` passa a ser o vigente em `agora`; `de` guarda o de lançamento. */
+export function calcular(e: Estado, agora = new Date()) {
+  const vigente = <T extends { preco: number; promo?: number }>(x: T) => ({ ...x, preco: precoDe(x, agora), de: x.preco })
+  const pac = vigente(PACOTES.find((p) => p.id === e.pacote)!)
+  const extras = ADICIONAIS.filter((a) => e.extras.has(a.id) && extraVale(a.id, e.pacote)).map(vigente)
+  const escolhidos = DADOS.filter((d) => e.dados.has(d.id)).map(vigente)
   const dados = escolhidos.filter((d) => !d.mensal)
   const dadosMensais = escolhidos.filter((d) => d.mensal)
   const soma = (l: { preco: number }[]) => l.reduce((s, x) => s + x.preco, 0)
@@ -39,6 +41,9 @@ export function calcular(e: Estado) {
   const base = pac.preco + soma(extras) + soma(dados)
   const acrescimo = e.urgente ? Math.round(base * REGRAS.urgencia) : 0
   const total = base + acrescimo
+  const baseDe = pac.de + [...extras, ...dados].reduce((s, x) => s + x.de, 0)
+  const totalDe = baseDe + (e.urgente ? Math.round(baseDe * REGRAS.urgencia) : 0)
+  const promo = totalDe > total
   const entrada = Math.round(total * REGRAS.entrada)
   const restante = total - entrada
   /* sem site não existe manutenção de site */
@@ -53,7 +58,7 @@ export function calcular(e: Estado) {
   const b = metade(Math.max(...prazos.map((p) => p[1])))
   const prazo = b === 0 ? 'a combinar' : a === b ? `cerca de ${a} dias` : `${a} a ${b} dias`
   const vazio = total === 0 && mensal === 0
-  return { pac, extras, dados, dadosMensais, base, acrescimo, total, entrada, restante, manut, mensal, ano, prazo, vazio }
+  return { pac, extras, dados, dadosMensais, base, acrescimo, total, entrada, restante, manut, mensal, ano, prazo, vazio, totalDe, promo }
 }
 export type Resultado = ReturnType<typeof calcular>
 
@@ -118,10 +123,15 @@ export interface Linha {
   texto: string
 }
 
-export function linhasMensagem(e: Estado, contato: Contato): Linha[] {
-  const r = calcular(e)
+export function linhasMensagem(e: Estado, contato: Contato, agora = new Date()): Linha[] {
+  const r = calcular(e, agora)
   const c = { nome: limpar('nome', contato.nome), negocio: limpar('negocio', contato.negocio), bairro: limpar('bairro', contato.bairro), obs: limpar('obs', contato.obs) }
-  const itens = (l: { nome: string; preco: number }[], fim = '') => l.map((x) => `${x.nome} (${brl(x.preco)}${fim})`).join(', ')
+  /* "a partir de" (reforma) não combina com "de X por Y": vira "a partir de Y (antes X)" */
+  const valor = (x: { preco: number; de?: number }, aPartir = '') => {
+    if (!x.de || x.de <= x.preco) return aPartir + brl(x.preco)
+    return aPartir ? `${aPartir}${brl(x.preco)} (antes ${brl(x.de)})` : `de ${brl(x.de)} por ${brl(x.preco)}`
+  }
+  const itens = (l: { nome: string; preco: number; de?: number }[], fim = '') => l.map((x) => `${x.nome} (${valor(x)}${fim})`).join(', ')
   const L: Linha[] = [{ texto: 'Oi, Cassiano! Montei meu orçamento no seu site.' }, { texto: '' }]
   const add = (rotulo: string, texto: string) => texto && L.push({ rotulo, texto })
   add('Nome', c.nome)
@@ -130,12 +140,12 @@ export function linhasMensagem(e: Estado, contato: Contato): Linha[] {
   if (c.nome || c.negocio || c.bairro) L.push({ texto: '' })
 
   const aPartir = r.pac.aPartirDe ? 'a partir de ' : ''
-  if (e.pacote !== 'nenhum') add('Site', `${r.pac.nome} (${aPartir}${brl(r.pac.preco)})`)
+  if (e.pacote !== 'nenhum') add('Site', `${r.pac.nome}${aPartir ? ', ' : ' ('}${valor(r.pac, aPartir)}${aPartir ? '' : ')'}`)
   add('Adicionais', itens(r.extras))
   add('Planilhas e dashboards', itens(r.dados))
   if (r.acrescimo) add('Urgência', `metade do prazo (+30%, ${brl(r.acrescimo)})`)
   if (r.total) {
-    add('Total do projeto', aPartir + brl(r.total))
+    add('Total do projeto', valor({ preco: r.total, de: r.totalDe }, aPartir))
     add('Entrada de 50%', brl(r.entrada))
     add('Restante na entrega', brl(r.restante))
   }
@@ -143,6 +153,7 @@ export function linhasMensagem(e: Estado, contato: Contato): Linha[] {
   add('Mensal', itens(r.dadosMensais, '/mês'))
   if (r.mensal) add('Valor do 1º ano', brl(r.ano))
   add('Prazo estimado', r.prazo)
+  if (r.promo) add(PROMO.nome, `válida até ${PROMO.ate}`)
   /* cada linha digitada sai citada ("> "): não se confunde com as linhas do orçamento */
   if (c.obs) L.push({ texto: '' }, { rotulo: 'Observação', texto: '' }, { texto: c.obs.replace(/^/gm, '> ') })
   L.push({ texto: '' }, { texto: 'Conferir: ' + linkConferir(e) })

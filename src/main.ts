@@ -2,6 +2,15 @@ import './style.css'
 import { iniciarEnvio } from './enviar'
 import { iniciarMetrica, registrar } from './metrica'
 import { iniciarSimulador } from './orcamento'
+import { carnavalAtivo, promoAtiva } from './precos'
+
+/* o HTML sai com a promoção; aqui fica só o que vale hoje (antes do movimento, que mede os blocos) */
+if (promoAtiva()) document.querySelectorAll('[data-lanc]').forEach((n) => n.remove())
+else {
+  document.querySelectorAll('[data-promo]').forEach((n) => n.remove())
+  document.querySelectorAll<HTMLElement>('[data-lanc]').forEach((n) => (n.hidden = false))
+}
+if (!carnavalAtivo()) document.querySelectorAll('[data-carnaval]').forEach((n) => n.remove())
 
 iniciarSimulador()
 iniciarEnvio({ abrir: () => registrar('abrir_whatsapp'), copiar: () => registrar('copiar_mensagem') })

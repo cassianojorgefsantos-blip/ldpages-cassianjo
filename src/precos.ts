@@ -1,6 +1,7 @@
 /**
  * Preços do simulador. Fonte única: ~/cofre-cassianjo/Cassianjo/carreira/freelancer/freelancer-precos.md
- * (versão 2026-12-04). Valores de LANÇAMENTO (para os 3 primeiros clientes). Revisar junto com a nota.
+ * (versão 2026-12-04). `preco` é o de LANÇAMENTO (para os 3 primeiros clientes). Revisar junto com a nota.
+ * `promo` é o da Promoção de Verão. Fonte: .../freelancer/resultados/precos-verao-2027.json (só o bloco público).
  * Nenhum número aqui é inventado: se mudar na nota, mude aqui.
  */
 
@@ -12,6 +13,8 @@ export interface Pacote {
   nome: string
   resumo: string
   preco: number
+  /** preço na Promoção de Verão */
+  promo?: number
   /** "Reforma" é "a partir de" na tabela */
   aPartirDe?: boolean
   /** prazo em dias, da tabela "Sites (venda)" */
@@ -39,11 +42,11 @@ export interface Manut {
 }
 
 export const PACOTES: Pacote[] = [
-  { id: 'landing', nome: 'Landing page', resumo: '1 página, até 6 seções, WhatsApp, mapa, formulário e SEO básico', preco: 900, dias: [7, 7], manutSugerida: 'basica' },
-  { id: 'institucional', nome: 'Site institucional', resumo: 'Até 5 páginas, galeria, serviços/preços e Google Meu Negócio', preco: 1800, dias: [15, 15], manutSugerida: 'padrao' },
-  { id: 'catalogo', nome: 'Cardápio / catálogo online', resumo: 'Fotos, categorias, filtro e pedido pelo WhatsApp', preco: 1800, dias: [15, 15], manutSugerida: 'padrao' },
-  { id: 'agendamento', nome: 'Site com agendamento', resumo: 'Agendamento online, área do cliente e painel do dono (como a Maré Alta)', preco: 2500, dias: [20, 30], manutSugerida: 'completa' },
-  { id: 'reforma', nome: 'Reforma de site existente', resumo: 'Visual novo e versão para celular, mantendo o conteúdo', preco: 800, aPartirDe: true, dias: [10, 10], manutSugerida: 'nenhuma' },
+  { id: 'landing', nome: 'Landing page', resumo: '1 página, até 6 seções, WhatsApp, mapa, formulário e SEO básico', preco: 900, promo: 590, dias: [7, 7], manutSugerida: 'basica' },
+  { id: 'institucional', nome: 'Site institucional', resumo: 'Até 5 páginas, galeria, serviços/preços e Google Meu Negócio', preco: 1800, promo: 1190, dias: [15, 15], manutSugerida: 'padrao' },
+  { id: 'catalogo', nome: 'Cardápio / catálogo online', resumo: 'Fotos, categorias, filtro e pedido pelo WhatsApp', preco: 1800, promo: 1190, dias: [15, 15], manutSugerida: 'padrao' },
+  { id: 'agendamento', nome: 'Site com agendamento', resumo: 'Agendamento online, área do cliente e painel do dono (como a Maré Alta)', preco: 2500, promo: 1590, dias: [20, 30], manutSugerida: 'completa' },
+  { id: 'reforma', nome: 'Reforma de site existente', resumo: 'Visual novo e versão para celular, mantendo o conteúdo', preco: 800, promo: 490, aPartirDe: true, dias: [10, 10], manutSugerida: 'nenhuma' },
   { id: 'nenhum', nome: 'Não preciso de site', resumo: 'Quero só planilha ou dashboard', preco: 0, dias: [0, 0], manutSugerida: 'nenhuma' },
 ]
 
@@ -71,6 +74,8 @@ export interface Dado {
   nome: string
   resumo: string
   preco: number
+  /** preço na Promoção de Verão */
+  promo?: number
   /** cobrado por mês, fora do total do projeto */
   mensal?: boolean
   dias: [number, number]
@@ -78,12 +83,12 @@ export interface Dado {
 
 /** Planilhas e dashboards (tabela "Dashboards e planilhas", lançamento). Looker Studio fica fora: ainda é "em breve". */
 export const DADOS: Dado[] = [
-  { id: 'planilha-simples', nome: 'Planilha simples', resumo: '1 controle: caixa, estoque, agenda ou clientes', preco: 200, dias: [3, 3] },
-  { id: 'planilha-completa', nome: 'Planilha completa', resumo: 'Vendas, estoque e financeiro ligados, com resumo do mês', preco: 500, dias: [7, 7] },
-  { id: 'dashboard-planilha', nome: 'Dashboard na planilha', resumo: 'Gráficos e filtros sobre a sua planilha', preco: 500, dias: [5, 5] },
-  { id: 'automacao', nome: 'Automação da planilha', resumo: 'Gera relatório, envia e-mail, importa dados', preco: 300, dias: [3, 7] },
-  { id: 'dashboard-web', nome: 'Dashboard web sob medida', resumo: 'Sistema com login e os números do negócio', preco: 2500, dias: [20, 20] },
-  { id: 'treinamento', nome: 'Treinamento de 1 hora', resumo: 'Por chamada de vídeo, gravada', preco: 80, dias: [0, 0] },
+  { id: 'planilha-simples', nome: 'Planilha simples', resumo: '1 controle: caixa, estoque, agenda ou clientes', preco: 200, promo: 120, dias: [3, 3] },
+  { id: 'planilha-completa', nome: 'Planilha completa', resumo: 'Vendas, estoque e financeiro ligados, com resumo do mês', preco: 500, promo: 350, dias: [7, 7] },
+  { id: 'dashboard-planilha', nome: 'Dashboard na planilha', resumo: 'Gráficos e filtros sobre a sua planilha', preco: 500, promo: 350, dias: [5, 5] },
+  { id: 'automacao', nome: 'Automação da planilha', resumo: 'Gera relatório, envia e-mail, importa dados', preco: 300, promo: 200, dias: [3, 7] },
+  { id: 'dashboard-web', nome: 'Dashboard web sob medida', resumo: 'Sistema com login e os números do negócio', preco: 2500, promo: 1590, dias: [20, 20] },
+  { id: 'treinamento', nome: 'Treinamento de 1 hora', resumo: 'Por chamada de vídeo, gravada', preco: 80, promo: 50, dias: [0, 0] },
   { id: 'manut-planilha', nome: 'Manutenção da planilha', resumo: 'Até 1 h de ajustes por mês, suporte no WhatsApp', preco: 80, mensal: true, dias: [0, 0] },
 ]
 
@@ -106,3 +111,17 @@ export const REGRAS = {
 
 export const SITE_URL = 'https://ldpages.cassianjo.com.br'
 export const WA_NUMERO = '5581995017137'
+
+/** Janela da promoção, no fuso de Recife (UTC-3). Depois de `fim`, tudo volta ao lançamento sozinho. */
+export const PROMO = {
+  nome: 'Promoção de Verão',
+  ate: '31/01/2027',
+  inicio: Date.parse('2026-12-28T00:00:00-03:00'),
+  fim: Date.parse('2027-01-31T23:59:59.999-03:00'),
+  /** último dia para fechar e entrar no ar antes do Carnaval */
+  carnaval: Date.parse('2027-01-20T23:59:59.999-03:00'),
+}
+
+export const promoAtiva = (agora = new Date()) => agora.getTime() >= PROMO.inicio && agora.getTime() <= PROMO.fim
+export const carnavalAtivo = (agora = new Date()) => promoAtiva(agora) && agora.getTime() <= PROMO.carnaval
+export const precoDe = (item: { preco: number; promo?: number }, agora = new Date()) => (promoAtiva(agora) ? item.promo ?? item.preco : item.preco)

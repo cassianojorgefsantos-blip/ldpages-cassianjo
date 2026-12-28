@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Site para o seu negócio em Recife | Cassiano Jorge</title>
-<meta name="description" content="Sites para lanchonete, clínica, oficina e barbearia: cardápio online, agendamento pelo site e pedido direto no WhatsApp. Landing page a partir de R$ 900. Peça seu orçamento." />
+<meta name="description" content="Sites para lanchonete, clínica, oficina e barbearia: cardápio online, agendamento pelo site e pedido direto no WhatsApp. Promoção de Verão até 31/01/2027: landing page de R$ 900 por R$ 590." />
 <meta name="theme-color" content="#0F1112" />
 <link rel="canonical" href="%SITE_URL%/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content="Cassiano Jorge" />
 <meta property="og:title" content="Seu negócio no Google e os pedidos no seu WhatsApp" />
-<meta property="og:description" content="Cardápio online, agendamento pelo site e página rápida no celular. Feito em Recife, a partir de R$ 900." />
+<meta property="og:description" content="Cardápio online, agendamento pelo site e página rápida no celular. Feito em Recife. Landing page de R$ 900 por R$ 590 até 31/01/2027." />
 <meta property="og:url" content="%SITE_URL%/" />
 <meta property="og:image" content="%SITE_URL%/share.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -69,6 +69,7 @@
 <section class="hero" aria-labelledby="h1">
   <div class="hero__grid">
     <div class="hero__copy">
+      <a class="oferta" href="#orcamento" data-promo data-hero><b>Promoção de Verão até 31/01/2027</b><span>Landing page de R$ 900 por R$ 590. Monte seu orçamento →</span></a>
       <p class="eyebrow" data-hero><span class="dot"></span>Recife-PE · sites para negócio local</p>
       <h1 id="h1" class="display" data-split>Seu negócio no Google e os pedidos <em>no seu WhatsApp.</em></h1>
       <p class="lead" data-hero>Faço o site da sua lanchonete, clínica, oficina ou barbearia: cardápio online, horário marcado pelo site e uma página que carrega rápido no celular do seu cliente.</p>
@@ -77,7 +78,8 @@
         <a class="link" href="#orcamento">Monte seu orçamento</a>
       </div>
       <ul class="hero__facts" data-hero>
-        <li><b>R$ 900</b><span>landing page, a partir de</span></li>
+        <li data-promo><b><span class="sr">de R$ 900 por </span>R$ 590</b><span>landing page, a partir de <s aria-hidden="true">R$ 900</s></span></li>
+        <li data-lanc hidden><b>R$ 900</b><span>landing page, a partir de</span></li>
         <li><b>50 / 50</b><span>metade na entrada, metade na entrega</span></li>
         <li><b>30 dias</b><span>de garantia depois de no ar</span></li>
       </ul>
@@ -184,28 +186,28 @@
       <p class="kicker" data-reveal>Serviços e preços</p>
       <h2 id="h-serv" class="h2">Escolha o que o seu negócio precisa. O preço é claro desde o começo.</h2>
     </div>
-    <p class="note" data-reveal>Preços de lançamento, valores &ldquo;a partir de&rdquo;. O valor final depende do que você precisa; você sabe antes de pagar.</p>
+    <p class="note" data-reveal><span data-promo>Promoção de Verão até 31/01/2027: o riscado é o preço de lançamento. Manutenção não tem desconto. </span><span data-lanc hidden>Preços de lançamento. </span>Valores &ldquo;a partir de&rdquo;: o final depende do que você precisa, e você sabe antes de pagar.</p>
   </header>
   <div class="services">
     <article class="svc svc--hot svc--w2" data-reveal>
       <span class="badge">Mais pedido por lanchonete</span>
       <h3>Cardápio online</h3>
       <p>Catálogo com foto e preço. O cliente monta o pedido e ele chega no seu WhatsApp, pronto para confirmar.</p>
-      <p class="price"><small>a partir de</small> R$ 1.800</p>
+      <p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 1.190, antes R$ 1.800</span><span aria-hidden="true"><s>R$ 1.800</s> R$ 1.190</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 1.800</p>
       <a class="svc__go" href="%WA_URL%" target="_blank" rel="noopener" data-cta>Quero meu site</a>
     </article>
     <article class="svc svc--hot svc--w2" data-reveal>
       <span class="badge badge--tide">Para barbearia, clínica e salão</span>
       <h3>Site com agendamento</h3>
       <p>O cliente marca dia e hora pelo site. Você tem painel para ver a agenda e acabar com a bagunça de mensagens.</p>
-      <p class="price"><small>a partir de</small> R$ 2.500</p>
+      <p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 1.590, antes R$ 2.500</span><span aria-hidden="true"><s>R$ 2.500</s> R$ 1.590</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 2.500</p>
       <a class="svc__go" href="%WA_URL%" target="_blank" rel="noopener" data-cta>Quero meu site</a>
     </article>
-    <article class="svc" data-reveal><h3>Landing page</h3><p>Uma página direta, feita para o cliente chamar você.</p><p class="price"><small>a partir de</small> R$ 900</p></article>
-    <article class="svc" data-reveal><h3>Site institucional</h3><p>Vários textos e páginas: quem somos, serviços, contato.</p><p class="price"><small>a partir de</small> R$ 1.800</p></article>
-    <article class="svc" data-reveal><h3>Reforma de site</h3><p>Seu site é lento ou feio? Eu refaço em cima do que já existe.</p><p class="price"><small>a partir de</small> R$ 800</p></article>
+    <article class="svc" data-reveal><h3>Landing page</h3><p>Uma página direta, feita para o cliente chamar você.</p><p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 590, antes R$ 900</span><span aria-hidden="true"><s>R$ 900</s> R$ 590</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 900</p></article>
+    <article class="svc" data-reveal><h3>Site institucional</h3><p>Vários textos e páginas: quem somos, serviços, contato.</p><p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 1.190, antes R$ 1.800</span><span aria-hidden="true"><s>R$ 1.800</s> R$ 1.190</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 1.800</p></article>
+    <article class="svc" data-reveal><h3>Reforma de site</h3><p>Seu site é lento ou feio? Eu refaço em cima do que já existe.</p><p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 490, antes R$ 800</span><span aria-hidden="true"><s>R$ 800</s> R$ 490</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 800</p></article>
     <article class="svc" data-reveal><h3>Manutenção mensal</h3><p>Troca de preço, foto e texto, e site sempre no ar.</p><p class="price"><small>a partir de</small> R$ 100<small>/mês</small></p></article>
-    <article class="svc" data-reveal><h3>Planilhas e dashboards</h3><p>Controle de vendas e custos que você entende de relance. Com ou sem site.</p><p class="price"><small>a partir de</small> R$ 200</p></article>
+    <article class="svc" data-reveal><h3>Planilhas e dashboards</h3><p>Controle de vendas e custos que você entende de relance. Com ou sem site.</p><p class="price" data-promo><small>a partir de</small> <span class="sr">R$ 120, antes R$ 200</span><span aria-hidden="true"><s>R$ 200</s> R$ 120</span></p><p class="price" data-lanc hidden><small>a partir de</small> R$ 200</p></article>
     <article class="svc" data-reveal><h3>Conteúdo para Instagram</h3><p>Fotos tratadas e Reels editados para o seu perfil.</p><p class="price price--q">sob orçamento</p></article>
   </div>
 </section>
@@ -278,7 +280,7 @@
       <p class="kicker" data-reveal>Monte seu orçamento</p>
       <h2 id="h-orc" class="h2">Escolha, veja o valor na hora e mande pelo WhatsApp.</h2>
     </div>
-    <p class="note" data-reveal>Sem cadastro e sem compromisso. Valores de lançamento. O orçamento final eu confirmo com você na conversa.</p>
+    <p class="note" data-reveal>Sem cadastro e sem compromisso. <span data-promo>Promoção de Verão até 31/01/2027 já na conta. </span><span data-lanc hidden>Valores de lançamento. </span>O orçamento final eu confirmo com você na conversa.</p>
   </header>
   <div class="sim" id="sim" data-reveal>
     <noscript><p class="note">Para montar o orçamento aqui, ative o JavaScript. Ou chame no WhatsApp: <a href="%WA_URL%">falar com o Cassiano</a>.</p></noscript>
@@ -288,7 +290,7 @@
 </section>
 
 <!-- barra fixa do celular: fica fora do .sim, porque o transform da animacao de entrada prenderia o position:fixed ao bloco -->
-<a class="sim__mini" id="sim-mini" href="#enviar"><span><span class="sim__mini-l">Total </span><b id="m-total"></b></span><span class="sim__mini-go">Enviar ↓</span></a>
+<a class="sim__mini" id="sim-mini" href="#enviar"><span><span class="sim__mini-l">Total </span><span id="m-de" hidden></span><b id="m-total"></b></span><span class="sim__mini-go">Enviar ↓</span></a>
 
 <!-- 5b. ENVIAR -->
 <section class="sec sec--paper" id="enviar" aria-labelledby="h-env">
@@ -353,7 +355,16 @@
     <div class="term" data-reveal><b>2</b><h3>Rodadas de ajustes</h3><p>Rodada extra: R$ 100.</p></div>
     <div class="term" data-reveal><b>30</b><h3>Dias de garantia</h3><p>Erro depois de no ar eu corrijo, sem custo.</p></div>
   </div>
-  <aside class="launch" data-reveal>
+  <aside class="launch" data-promo data-reveal>
+    <div>
+      <p class="kicker kicker--dark">Promoção de Verão</p>
+      <h3>Preço menor que o de lançamento até 31/01/2027.</h3>
+      <p>Em troca, você me dá um depoimento sincero e deixa eu mostrar o seu trabalho no meu portfólio. Manutenção mensal, adicionais e manutenção da planilha não têm desconto. <a href="/termos/#promocao">Regras da promoção</a></p>
+      <p class="launch__carnaval" data-carnaval><strong>Feche até 20/01 e entre no ar antes do Carnaval.</strong> Vale para entregas de até 15 dias (landing page, reforma, site institucional e cardápio online), com contrato assinado, entrada paga e material enviado até essa data.</p>
+    </div>
+    <a class="btn btn--ink" href="%WA_URL%" target="_blank" rel="noopener" data-cta>Quero meu site</a>
+  </aside>
+  <aside class="launch" data-lanc hidden data-reveal>
     <div>
       <p class="kicker kicker--dark">Preço de lançamento</p>
       <h3>Os 3 primeiros clientes pagam menos.</h3>

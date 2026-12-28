@@ -2,22 +2,25 @@
 
 > Desenvolvedor web em Recife (PE). Faço sites para pequenos negócios: landing page, site institucional, cardápio ou catálogo online, site com agendamento e reforma de site. Atendimento e orçamento pelo WhatsApp.
 
-## Serviços e preços de lançamento (a partir de)
-- Landing page: 1 página, até 6 seções, WhatsApp, mapa, formulário e SEO básico. R$ 900, cerca de 7 dias.
-- Site institucional: até 5 páginas, galeria, serviços e preços, Google Meu Negócio. R$ 1.800, cerca de 15 dias.
-- Cardápio ou catálogo online: fotos, categorias, filtro e pedido pelo WhatsApp. R$ 1.800, cerca de 15 dias.
-- Site com agendamento: agendamento online, área do cliente e painel do dono. R$ 2.500, de 20 a 30 dias.
-- Reforma de site existente: visual novo e versão para celular. A partir de R$ 800.
-- Manutenção mensal opcional.
+## Promoção de Verão (até 31/01/2027, horário de Recife)
+Desconto sobre o preço de lançamento. O valor depois do "por" vale até 31/01/2027; em 01/02/2027 volta o preço de lançamento. Orçamento enviado no prazo é honrado. Não têm desconto: manutenção mensal, adicionais e manutenção da planilha. Em troca, o cliente dá um depoimento e permite mostrar o trabalho no portfólio. Feche até 20/01/2027 e entre no ar antes do Carnaval: só para entregas de até 15 dias (landing page, reforma, institucional e cardápio), com contrato, entrada e material enviados; site com agendamento leva de 20 a 30 dias e fica fora.
 
-## Planilhas e dashboards (preços de lançamento)
-- Planilha simples: 1 controle (caixa, estoque, agenda ou clientes). R$ 200, cerca de 3 dias.
-- Planilha completa: vendas, estoque e financeiro ligados, com resumo do mês. R$ 500, cerca de 7 dias.
-- Dashboard na planilha: gráficos e filtros sobre a sua planilha. R$ 500, cerca de 5 dias.
-- Automação da planilha: gera relatório, envia e-mail, importa dados. R$ 300, de 3 a 7 dias.
-- Dashboard web sob medida: sistema com login e os números do negócio. R$ 2.500, cerca de 20 dias.
-- Treinamento de 1 hora por chamada de vídeo, gravada. R$ 80.
-- Manutenção da planilha: até 1 hora de ajustes por mês, suporte no WhatsApp. R$ 80 por mês.
+## Serviços e preços (a partir de)
+- Landing page: 1 página, até 6 seções, WhatsApp, mapa, formulário e SEO básico. De R$ 900 por R$ 590, cerca de 7 dias.
+- Site institucional: até 5 páginas, galeria, serviços e preços, Google Meu Negócio. De R$ 1.800 por R$ 1.190, cerca de 15 dias.
+- Cardápio ou catálogo online: fotos, categorias, filtro e pedido pelo WhatsApp. De R$ 1.800 por R$ 1.190, cerca de 15 dias.
+- Site com agendamento: agendamento online, área do cliente e painel do dono. De R$ 2.500 por R$ 1.590, de 20 a 30 dias.
+- Reforma de site existente: visual novo e versão para celular. A partir de R$ 800, na promoção a partir de R$ 490.
+- Manutenção mensal opcional (sem desconto).
+
+## Planilhas e dashboards
+- Planilha simples: 1 controle (caixa, estoque, agenda ou clientes). De R$ 200 por R$ 120, cerca de 3 dias.
+- Planilha completa: vendas, estoque e financeiro ligados, com resumo do mês. De R$ 500 por R$ 350, cerca de 7 dias.
+- Dashboard na planilha: gráficos e filtros sobre a sua planilha. De R$ 500 por R$ 350, cerca de 5 dias.
+- Automação da planilha: gera relatório, envia e-mail, importa dados. De R$ 300 por R$ 200, de 3 a 7 dias.
+- Dashboard web sob medida: sistema com login e os números do negócio. De R$ 2.500 por R$ 1.590, cerca de 20 dias.
+- Treinamento de 1 hora por chamada de vídeo, gravada. De R$ 80 por R$ 50.
+- Manutenção da planilha: até 1 hora de ajustes por mês, suporte no WhatsApp. R$ 80 por mês (sem desconto).
 
 ## Como funciona
 Conversa no WhatsApp, orçamento, contrato assinado e 50% de entrada, construção com prévia, 2 rodadas de ajuste, entrega com publicação no domínio do cliente e 30 dias de garantia.

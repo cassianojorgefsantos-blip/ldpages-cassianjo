@@ -1,5 +1,5 @@
 import { brl, calcular, extraVale, lerLink, type Estado, type Resultado } from './calculo.ts'
-import { ADICIONAIS, DADOS, MANUTENCAO, PACOTES, type ManutId, type PacoteId } from './precos.ts'
+import { ADICIONAIS, DADOS, MANUTENCAO, PACOTES, PROMO, precoDe, promoAtiva, type ManutId, type PacoteId } from './precos.ts'
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -16,6 +16,20 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, texto?:
   const n = document.createElement(tag)
   if (cls) n.className = cls
   if (texto !== undefined) n.textContent = texto
+  return n
+}
+
+/** Preço vigente; na promoção, com o de lançamento riscado e a frase inteira para o leitor de tela. */
+function preco(cls: string | undefined, por: number, de: number, antes = '', depois = '', tag: 'span' | 'b' = 'span') {
+  const n = el(tag, cls)
+  if (de <= por) {
+    n.textContent = antes + brl(por) + depois
+    return n
+  }
+  const visual = el('span')
+  visual.setAttribute('aria-hidden', 'true')
+  visual.append(el('s', undefined, brl(de)), ` ${antes}${brl(por)}${depois}`)
+  n.append(el('span', 'sr', antes === 'a partir de ' ? `${antes}${brl(por)}, antes ${brl(de)}` : `${antes}de ${brl(de)} por ${brl(por)}${depois}`), visual)
   return n
 }
 
@@ -66,7 +80,7 @@ export function iniciarSimulador() {
     form.append(f)
     return f
   }
-  const card = (type: 'radio' | 'checkbox', name: string, id: string, titulo: string, resumo: string, preco: string) => {
+  const card = (type: 'radio' | 'checkbox', name: string, id: string, titulo: string, resumo: string, valor: string | HTMLElement) => {
     const l = el('label', 'opt')
     l.dataset.id = id
     const input = el('input')
@@ -77,13 +91,13 @@ export function iniciarSimulador() {
     caixa.setAttribute('aria-hidden', 'true')
     const txt = el('span', 'opt__txt')
     txt.append(el('b', undefined, titulo), el('small', undefined, resumo))
-    l.append(input, caixa, txt, el('span', 'opt__price', preco))
+    l.append(input, caixa, txt, typeof valor === 'string' ? el('span', 'opt__price', valor) : valor)
     return l
   }
 
   const g1 = grupo('Que tipo de site você precisa?')
   const l1 = el('div', 'opts opts--pk')
-  PACOTES.forEach((p) => l1.append(card('radio', 'pacote', p.id, p.nome, p.resumo, (p.aPartirDe ? 'a partir de ' : '') + brl(p.preco))))
+  PACOTES.forEach((p) => l1.append(card('radio', 'pacote', p.id, p.nome, p.resumo, preco('opt__price', precoDe(p), p.preco, p.aPartirDe ? 'a partir de ' : ''))))
   g1.append(l1)
 
   const g2 = grupo('Quer somar algo ao site?', 'Adicionais, mesmo preço para todos')
@@ -94,7 +108,7 @@ export function iniciarSimulador() {
 
   const g3 = grupo('Precisa de planilha ou dashboard?', 'Preço de projeto, sem site também vale')
   const l3 = el('div', 'opts opts--da')
-  DADOS.forEach((d) => l3.append(card('checkbox', 'dado', d.id, d.nome, d.resumo, d.mensal ? brl(d.preco) + '/mês' : '+ ' + brl(d.preco))))
+  DADOS.forEach((d) => l3.append(card('checkbox', 'dado', d.id, d.nome, d.resumo, preco('opt__price', precoDe(d), d.preco, d.mensal ? '' : '+ ', d.mensal ? '/mês' : ''))))
   g3.append(l3)
 
   const g4 = grupo('Precisa para quando?')
@@ -113,7 +127,7 @@ export function iniciarSimulador() {
   sum.innerHTML = `
     <div class="sum__in">
       <p class="sum__k">Seu orçamento</p>
-      <p class="sum__total" aria-live="polite" aria-atomic="true"><small>Total do projeto</small><b id="s-total"></b></p>
+      <p class="sum__total" aria-live="polite" aria-atomic="true"><small>Total do projeto</small><span class="sum__de" id="s-de" hidden></span><b id="s-total"></b></p>
       <p class="sum__vazio" id="s-vazio" role="status" hidden>Escolha ao menos um item para ver o valor.</p>
       <div class="sum__det" id="s-det">
         <p class="sum__prazo">Prazo estimado: <b id="s-prazo"></b><span id="s-urg"></span></p>
@@ -149,9 +163,9 @@ export function iniciarSimulador() {
   }
 
   const total = odometro($('s-total'))
-  const linha = (nome: string, valor: string, cls?: string) => {
+  const linha = (nome: string, por: number, de = por, cls?: string) => {
     const li = el('li', cls)
-    li.append(el('span', undefined, nome), el('b', undefined, valor))
+    li.append(el('span', undefined, nome), preco(undefined, por, de, '', '', 'b'))
     return li
   }
 
@@ -162,6 +176,13 @@ export function iniciarSimulador() {
     $('s-vazio').hidden = !r.vazio
     $('s-det').hidden = r.vazio
     total(brl(r.total) + mark)
+    for (const id of ['s-de', 'm-de']) {
+      const n = $(id)
+      n.hidden = !r.promo || r.vazio
+      const risco = el('s', undefined, brl(r.totalDe))
+      risco.setAttribute('aria-hidden', 'true')
+      n.replaceChildren(el('span', 'sr', `de ${brl(r.totalDe)} por`), risco)
+    }
     const mini = $('m-total')
     mini.parentElement!.classList.toggle('is-vazio', r.vazio)
     if (r.vazio) {
@@ -182,9 +203,12 @@ export function iniciarSimulador() {
     $('s-prazo').textContent = r.prazo
     $('s-urg').textContent = estado.urgente && r.total ? ' (com urgência)' : ''
     ;($('s-barra') as HTMLElement).style.transform = `scaleX(${r.total ? r.entrada / r.total : 0.5})`
+    const oferta = promoAtiva()
+      ? `${PROMO.nome} até ${PROMO.ate}: o valor riscado é o de lançamento. Manutenção, adicionais e manutenção da planilha não têm desconto. `
+      : ''
     $('s-fine').textContent = r.pac.aPartirDe
-      ? '* Reforma é "a partir de": o valor final depende do site atual, e eu confirmo antes de você pagar. Entrada de 50%, contrato assinado pelos dois.'
-      : 'Valores de lançamento. Pode parcelar em até 3x (entrada + 2). Contrato assinado pelos dois antes da entrada.'
+      ? `* Reforma é "a partir de": o valor final depende do site atual, e eu confirmo antes de você pagar. ${oferta}Entrada de 50%, contrato assinado pelos dois.`
+      : `${oferta || 'Valores de lançamento. '}Pode parcelar em até 3x (entrada + 2). Contrato assinado pelos dois antes da entrada.`
   }
 
   let primeiro = true
@@ -206,10 +230,10 @@ export function iniciarSimulador() {
     const lista = $('s-list')
     const antes = new Set([...lista.children].map((li) => li.firstElementChild!.textContent))
     lista.replaceChildren(
-      ...(semSite ? [] : [linha(r.pac.nome, brl(r.pac.preco))]),
-      ...r.extras.map((a) => linha(a.nome, brl(a.preco))),
-      ...r.dados.map((d) => linha(d.nome, brl(d.preco))),
-      ...(r.acrescimo ? [linha('Urgência (+30%)', brl(r.acrescimo), 'is-up')] : []),
+      ...(semSite ? [] : [linha(r.pac.nome, r.pac.preco, r.pac.de)]),
+      ...r.extras.map((a) => linha(a.nome, a.preco, a.de)),
+      ...r.dados.map((d) => linha(d.nome, d.preco, d.de)),
+      ...(r.acrescimo ? [linha('Urgência (+30%)', r.acrescimo, r.acrescimo, 'is-up')] : []),
     )
     if (!reduce && !primeiro)
       [...lista.children]
