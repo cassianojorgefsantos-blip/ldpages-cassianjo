@@ -208,6 +208,8 @@ ul,ol{padding:0;list-style:none}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .tags li{font:600 .78rem var(--f-body);border:1px solid var(--line-l);padding:.3rem .7rem;border-radius:99px;background:rgba(15,17,18,.04)}
 .proj .link{color:var(--ember-d)}
+/* número ímpar de modelos: o último ocupa a linha inteira */
+@media (min-width:901px){.projects .proj:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(1.6rem,3.4vw,3rem)}}
 
 .sim__mini{display:none}
 /* como funciona */
